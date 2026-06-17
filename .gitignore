@@ -1,0 +1,180 @@
+# =============================================================================
+# Dimensional Analysis & Scaling Distilled — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SymPy / SciPy cache ──────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 검증 산출물 (차원 동질성·버킹엄 π·스케일링 지수·극한 붕괴) ────────────────
+# Ch1: 차원 동질성 자동 검사 로그 · 진자/우물 입자 형태 복원
+# Ch2: 버킹엄 π 영공간 추출 결과 · 차원 행렬 dump · C_D=g(Re) 붕괴 plot
+# Ch3: 멱법칙 로그-로그 회귀 · 알로메트리/클라이버 지수 측정 · 기하 스케일링
+# Ch4: 박스 카운팅 프랙탈 차원 측정 · 척도 없는 분포 fit
+# Ch5: 페르미 추정 불확실성 전파 구간 · 기하평균 backtest
+# Ch6: 스케일 지도 · 자연단위(ℏ=c=1) 변환 검증
+# Ch7: 종단속도 Re 전이 · 보어 반지름/슈바르츠실트/호킹 온도 복원 vs CODATA
+dimension_checks/
+pi_extractions/
+scaling_fits/
+fermi_runs/
+*.dimcheck
+*.piextract
+
+# ── Experiment outputs (그림·plot) ───────────────────────────────────────────
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 재현 데이터 (Reference 논문·데이터셋 보존) ───────────────────────────────
+reproductions/bridgman1922_pi/*.pkl
+reproductions/barenblatt1996_selfsimilar/*.pkl
+reproductions/west1997_kleiber/*.pkl
+reproductions/mandelbrot1982_fractal/*.pkl
+reproductions/gutenberg_richter/*.pkl
+
+# ── Parameter sweeps ─────────────────────────────────────────────────────────
+# Re sweep (저Re ↔ 고Re 전이) · 무차원 수 sweep · 스케일링 지수 sweep
+sweeps/
+*.db
+*.sqlite
+*.sqlite3
+
+# 대규모 시뮬레이션 cache
+sim_cache/
+monte_carlo_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Testing / Linting cache ──────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
+
+# data/ 디렉토리 (관측 데이터 보존: 지진 카탈로그·도시 인구·생물 대사율 등)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
